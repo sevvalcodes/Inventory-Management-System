@@ -167,8 +167,6 @@ public class Main {
                 System.out.println("Product deleted!");
                 break;
 
-            default:
-                System.out.println("Invalid option!");
             case "5":
                 int updateId = InputHelper.readInt(
                         scanner, "Product ID: "
@@ -210,6 +208,9 @@ public class Main {
 
                 System.out.println("Product updated successfully!");
                 break;
+
+                default:
+                        System.out.println("Invalid option!");
         }
     }
 
@@ -273,8 +274,6 @@ public class Main {
                 System.out.println("Supplier deleted!");
                 break;
 
-            default:
-                System.out.println("Invalid option!");
             case "5":
                 int updateId = InputHelper.readInt(
                         scanner, "Supplier ID: "
@@ -306,6 +305,9 @@ public class Main {
 
                 System.out.println("Supplier updated successfully!");
                 break;
+
+                default:
+                        System.out.println("Invalid option!");
         }
     }
 
