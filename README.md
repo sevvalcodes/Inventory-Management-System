@@ -22,12 +22,14 @@ The application uses Maven for project management and file-based storage to pres
 ## 3. Main Features
 
 ### Product Management
+
 - Add new products.
 - List all products.
 - Update product information.
 - Delete products.
 
 ### Supplier Management
+
 - Add new suppliers.
 - List suppliers.
 - Update supplier information.
@@ -35,6 +37,7 @@ The application uses Maven for project management and file-based storage to pres
 - Prevent deletion of suppliers associated with products.
 
 ### Stock Management
+
 - Record stock-in operations.
 - Record stock-out operations.
 - Prevent negative stock quantities.
@@ -42,16 +45,19 @@ The application uses Maven for project management and file-based storage to pres
 - Display low-stock products.
 
 ### Product Search
+
 - Search products by relevant information.
 - Filter and sort products.
 
 ### Reports
+
 - Generate inventory reports.
 - Generate low-stock reports.
 - Generate stock movement reports.
 - Export stock reports to CSV.
 
 ### Data Persistence
+
 - Store products, suppliers, and stock movements in CSV files.
 - Load previously saved data when the application starts.
 - Use safe file-writing operations to reduce the risk of data loss.
@@ -64,6 +70,9 @@ Inventory-Management-System/
 ├── .mvn/
 │   └── wrapper/
 │
+├── data/
+├── reports/
+│
 ├── src/
 │   ├── main/
 │   │   └── java/
@@ -71,13 +80,23 @@ Inventory-Management-System/
 │   │           └── inventory/
 │   │               ├── model/
 │   │               ├── repository/
-│   │               ├── service/
 │   │               ├── storage/
-│   │               └── Main.java
+│   │               ├── validation/
+│   │               ├── AutoSaveManager.java
+│   │               ├── Identifiable.java
+│   │               ├── InputHelper.java
+│   │               ├── InventoryDataManager.java
+│   │               ├── Main.java
+│   │               ├── ProductSearchService.java
+│   │               ├── ProductService.java
+│   │               ├── ReportService.java
+│   │               ├── StockService.java
+│   │               └── SupplierService.java
 │   │
 │   └── test/
 │       └── java/
 │
+├── .gitignore
 ├── mvnw
 ├── mvnw.cmd
 ├── pom.xml
@@ -116,7 +135,7 @@ mvnw.cmd clean package
 
 ## 6. How to Run the Application
 
-After building the project, run the generated JAR file:
+After successfully building the project, run the generated JAR file:
 
 ```bash
 java -jar target/inventory-management-system-1.0-SNAPSHOT.jar
@@ -130,6 +149,12 @@ To run the project's unit tests:
 
 ```bash
 ./mvnw test
+```
+
+On Windows:
+
+```bash
+mvnw.cmd test
 ```
 
 To build the project and run the tests:
@@ -148,18 +173,21 @@ To build the project and run the tests:
 ## 9. Team Members and Responsibilities
 
 ### FATMA TAŞBAŞI
+
 - Contributing to code development.
 - Preparing the README documentation.
 
 ### RABİA NUR YILDIZ
+
 - Setting up the Maven Wrapper.
 - Working on testing.
 
 ### ŞEVVAL ÇİÇEK
+
 - Developing the application.
 - Creating the GitHub repository.
 - Generating the executable JAR file.
 
 ## 10. Repository
 
-[Inventory Management System - GitHub](https://github.com/sevvalcodes/Inventory-Management-System)
+[Inventory and Stock Management System - GitHub](https://github.com/sevvalcodes/Inventory-Management-System)
