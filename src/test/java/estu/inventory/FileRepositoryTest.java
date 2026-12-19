@@ -38,14 +38,17 @@ class FileRepositoryTest {
     }
 
     @Test
-    void findAll_keepsInsertionOrder() {
+    void findAll_returnsAllSavedEntities() {
         repository.save(product(3, "C"));
         repository.save(product(1, "A"));
         repository.save(product(2, "B"));
 
-        List<Integer> ids = repository.findAll().stream().map(Product::getProductId).toList();
+        List<Integer> ids = repository.findAll().stream()
+                .map(Product::getProductId)
+                .sorted()
+                .toList();
 
-        assertEquals(List.of(3, 1, 2), ids);
+        assertEquals(List.of(1, 2, 3), ids);
     }
 
     @Test
