@@ -13,17 +13,22 @@ import static org.junit.jupiter.api.Assertions.*;
 class InputHelperTest {
 
     private final PrintStream originalOut = System.out;
+    private final PrintStream originalErr = System.err;
     private ByteArrayOutputStream output;
+    private ByteArrayOutputStream errors;
 
     @BeforeEach
     void captureOutput() {
         output = new ByteArrayOutputStream();
+        errors = new ByteArrayOutputStream();
         System.setOut(new PrintStream(output));
+        System.setErr(new PrintStream(errors));
     }
 
     @AfterEach
     void restoreOutput() {
         System.setOut(originalOut);
+        System.setErr(originalErr);
     }
 
     // ---------- readInt ----------
@@ -38,7 +43,8 @@ class InputHelperTest {
         int value = InputHelper.readInt(new Scanner("abc\n4.5\n7\n"), "Number: ");
 
         assertEquals(7, value);
-        assertTrue(output.toString().contains("Please enter a valid integer."));
+        assertTrue(errors.toString().contains("Please enter a valid integer."));
+        assertFalse(output.toString().contains("Please enter a valid integer."));
     }
 
     @Test
@@ -65,7 +71,8 @@ class InputHelperTest {
         double value = InputHelper.readDouble(new Scanner("abc\n2.25\n"), "Price: ");
 
         assertEquals(2.25, value);
-        assertTrue(output.toString().contains("Please enter a valid number."));
+        assertTrue(errors.toString().contains("Please enter a valid number."));
+        assertFalse(output.toString().contains("Please enter a valid number."));
     }
 
     // ---------- readString ----------
@@ -80,6 +87,7 @@ class InputHelperTest {
         String value = InputHelper.readString(new Scanner("\n   \nPen\n"), "Name: ");
 
         assertEquals("Pen", value);
-        assertTrue(output.toString().contains("This field cannot be empty."));
+        assertTrue(errors.toString().contains("This field cannot be empty."));
+        assertFalse(output.toString().contains("This field cannot be empty."));
     }
 }

@@ -11,7 +11,7 @@ public class InputHelper {
             try {
                 return Integer.parseInt(scanner.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid integer.");
+                System.err.println("Please enter a valid integer.");
             }
         }
     }
@@ -25,7 +25,7 @@ public class InputHelper {
                         scanner.nextLine().replace(",", ".")
                 );
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid number.");
+                System.err.println("Please enter a valid number.");
             }
         }
     }
@@ -40,7 +40,7 @@ public class InputHelper {
                 return value;
             }
 
-            System.out.println("This field cannot be empty.");
+            System.err.println("This field cannot be empty.");
         }
     }
 }

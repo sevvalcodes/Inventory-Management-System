@@ -127,7 +127,7 @@ public class FileStorage {
                         Integer.parseInt(d[5])
                 ));
             } catch (NumberFormatException e) {
-                System.out.println("Invalid product record skipped.");
+                System.err.println("Invalid product record skipped.");
             }
         }
 
@@ -160,7 +160,7 @@ public class FileStorage {
                         Integer.parseInt(d[0]), d[1], d[2], d[3]
                 ));
             } catch (NumberFormatException e) {
-                System.out.println("Invalid supplier record skipped.");
+                System.err.println("Invalid supplier record skipped.");
             }
         }
 
@@ -200,7 +200,7 @@ public class FileStorage {
                 ));
             } catch (NumberFormatException |
                      java.time.format.DateTimeParseException e) {
-                System.out.println("Invalid movement record skipped.");
+                System.err.println("Invalid movement record skipped.");
             }
         }
 

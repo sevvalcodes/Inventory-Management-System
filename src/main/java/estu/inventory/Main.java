@@ -6,18 +6,73 @@ import estu.inventory.model.StockMovement;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Main {
 
-    private static final Scanner scanner = new Scanner(System.in);
+    private static final int EXIT_OK = 0;
+    private static final int EXIT_ERROR = 1;
+    private static final int EXIT_USAGE = 2;
+
+    private static Scanner scanner;
 
     public static void main(String[] args) {
+        int exitCode = run(args);
+
+        if (exitCode != EXIT_OK) {
+            System.exit(exitCode);
+        }
+    }
+
+    /**
+     * Runs the program and returns the exit code:
+     * 0 = success, 1 = runtime error, 2 = wrong usage.
+     * Results go to stdout, errors go to stderr.
+     */
+    static int run(String[] args) {
+
+        CommandLineOptions options;
 
         try {
-            InventoryDataManager dataManager =
-                    new InventoryDataManager(Path.of("data"));
-            AutoSaveManager autoSaveManager = new AutoSaveManager(dataManager);
+            options = CommandLineOptions.parse(
+                    args, System.getenv(CommandLineOptions.ENV_DATA_DIR));
+        } catch (IllegalArgumentException e) {
+            System.err.println("Error: " + e.getMessage());
+            System.err.println();
+            System.err.println(CommandLineOptions.usage());
+            return EXIT_USAGE;
+        }
+
+        if (options.help()) {
+            System.out.println(CommandLineOptions.usage());
+            return EXIT_OK;
+        }
+
+        if (options.version()) {
+            System.out.println("Inventory Management System "
+                    + CommandLineOptions.VERSION);
+            return EXIT_OK;
+        }
+
+        scanner = new Scanner(System.in);
+
+        try {
+            return runApplication(options.dataDir());
+        } catch (IOException e) {
+            System.err.println("Could not load inventory data: "
+                    + e.getMessage());
+            return EXIT_ERROR;
+        }
+    }
+
+    private static int runApplication(Path dataDirectory) throws IOException {
+
+        InventoryDataManager dataManager =
+                new InventoryDataManager(dataDirectory);
+
+        // The auto-save task is stopped automatically when this block ends.
+        try (AutoSaveManager autoSaveManager = new AutoSaveManager(dataManager)) {
 
             ProductService productService =
                     new ProductService(dataManager);
@@ -75,27 +130,28 @@ public class Main {
 
                         case "6":
                             dataManager.saveAll();
-                            autoSaveManager.close();
                             running = false;
                             System.out.println("Goodbye!");
                             break;
 
                         default:
-                            System.out.println("Invalid option!");
+                            System.err.println("Invalid option!");
                     }
 
                 } catch (IllegalArgumentException e) {
-                    System.out.println("Error: " + e.getMessage());
+                    System.err.println("Error: " + e.getMessage());
 
                 } catch (IOException e) {
-                    System.out.println("File error: " + e.getMessage());
+                    System.err.println("File error: " + e.getMessage());
                 }
             }
 
-        } catch (IOException e) {
-            System.out.println("Could not load inventory data: "
-                    + e.getMessage());
+        } catch (NoSuchElementException e) {
+            // The input was closed (Ctrl+Z / Ctrl+D). Data is already saved after every change.
+            System.out.println("\nInput closed. Exiting.");
         }
+
+        return EXIT_OK;
     }
 
     // PRODUCT MENU
@@ -210,7 +266,7 @@ public class Main {
                 break;
 
                 default:
-                        System.out.println("Invalid option!");
+                        System.err.println("Invalid option!");
         }
     }
 
@@ -307,7 +363,7 @@ public class Main {
                 break;
 
                 default:
-                        System.out.println("Invalid option!");
+                        System.err.println("Invalid option!");
         }
     }
 
@@ -363,7 +419,7 @@ public class Main {
                 break;
 
             default:
-                System.out.println("Invalid option!");
+                System.err.println("Invalid option!");
         }
     }
 
@@ -427,7 +483,7 @@ public class Main {
                 break;
 
             default:
-                System.out.println("Invalid option!");
+                System.err.println("Invalid option!");
         }
     }
 
@@ -465,12 +521,12 @@ public class Main {
                 try {
                     service.exportStockReport();
                 } catch (java.io.IOException e) {
-                    System.out.println("Export failed: " + e.getMessage());
+                    System.err.println("Export failed: " + e.getMessage());
                 }
                 break;
 
             default:
-                System.out.println("Invalid option!");
+                System.err.println("Invalid option!");
         }
     }
 }
